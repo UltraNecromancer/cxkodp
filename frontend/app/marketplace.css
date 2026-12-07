@@ -1,0 +1,113 @@
+/* Author: Ramprasad — marketplace helpers: cards grid, hire flow, stepper.
+   Tokens live in globals.css as RGB triplets; wrap with rgb() here. */
+
+.hero-kicker {
+  font-family: var(--label-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgb(var(--accent));
+  margin-bottom: 16px;
+}
+.section-intro {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.section-intro h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 500;
+  margin: 12px 0 0;
+  letter-spacing: -0.02em;
+}
+.section-intro p {
+  max-width: 36rem;
+  font-size: 1.05rem;
+  color: rgb(var(--ink-soft));
+  margin: 16px 0 0;
+  line-height: 1.65;
+}
+@media (max-width: 860px) {
+  .section-intro { padding: 0 16px; }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.cards .card.selected { border-color: rgb(var(--accent)); box-shadow: 0 0 0 1px rgb(var(--accent) / 0.35); }
+.cards .card { min-height: 0; }
+.cards .card:hover { border-color: rgb(var(--hairline-strong)); }
+@media (max-width: 1020px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+
+/* Hire flow + verification */
+.flow {
+  font-size: 14px;
+  color: rgb(var(--ink-soft));
+  background: rgb(var(--hairline-soft));
+  border: 1px solid rgb(var(--hairline));
+  border-radius: 8px;
+  padding: 14px 16px 14px 32px;
+  margin: 0 0 4px;
+  line-height: 1.65;
+}
+.flow li { margin: 3px 0; }
+
+.stepper {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.stepper li {
+  border: 1px solid rgb(var(--hairline));
+  border-radius: 8px;
+  padding: 12px 14px;
+  min-height: 44px;
+  font-size: 14px;
+  color: rgb(var(--muted));
+  background: rgb(var(--white));
+}
+.stepper li.active { border-color: rgb(var(--accent)); color: rgb(var(--ink)); background: rgb(var(--accent-wash)); }
+.stepper li.done { border-color: rgb(var(--leaf)); color: rgb(var(--leaf)); }
+@media (max-width: 860px) { .stepper { grid-template-columns: 1fr 1fr; } }
+
+.verify-line { font-size: 14px; line-height: 1.7; margin-top: 10px; }
+.verify-line a { text-decoration: underline; }
+
+.panel button, .card button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.cta-primary {
+  background: rgb(var(--accent)) !important;
+  color: #fff !important;
+  border: 1px solid rgb(var(--accent)) !important;
+  border-radius: 8px !important;
+  padding: 12px 24px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  font-family: var(--body-sans) !important;
+  letter-spacing: 0.01em !important;
+  min-height: 48px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: opacity 0.15s ease !important;
+}
+
+.cta-primary:hover:not(:disabled) {
+  opacity: 0.9 !important;
+}
+
+.cta-primary:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}

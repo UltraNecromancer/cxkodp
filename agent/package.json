@@ -1,0 +1,36 @@
+{
+  "name": "@varanasi/agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "varanasi agent layer — ENSv2 identity, live The Graph intel, Hedera x402 alpha, heuristic reasoning. ETHOnline 2026.",
+  "type": "module",
+  "bin": {
+    "aegis": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "mcp": "tsx src/mcp-server.ts"
+  },
+  "dependencies": {
+    "@hiero-ledger/sdk": "^2.88.0",
+    "@noble/curves": "2.4.0",
+    "@typesafe-ai/sdk": "^0.6.0",
+    "@x402/fetch": "^2.25.0",
+    "@x402/hedera": "^2.25.0",
+    "commander": "^15.0.0",
+    "dotenv": "^17.4.2",
+    "graphql-request": "^7.1.2",
+    "viem": "^2.56.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.5.1",
+    "tsx": "^4.19.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

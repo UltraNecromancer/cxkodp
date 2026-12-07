@@ -1,0 +1,30 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+node_modules/
+.next/
+dist/
+*.log
+.env
+.env.local
+.env.enc
+contracts/cache/
+contracts/out/
+contracts/broadcast/
+*.tsbuildinfo
+.DS_Store
+contracts/broadcast/
+contracts/cache/
+contracts/lib/*/broadcast/
+contracts/lib/*/cache/
+contracts/lib/*/out/
+.cre_build_tmp.js
+__pycache__/
+*.pyc
+
+# agent/tool working files (never commit)
+.agents/
+.opencode/
+ORIGINAL_REQUEST.md
+service/data/receipts.json
+.vercel
+.env*
+.gstack/

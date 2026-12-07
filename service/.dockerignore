@@ -1,0 +1,11 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Author: Ramprasad
+node_modules
+dist
+data/*.json
+.env
+.env.local
+npm-debug.log
+Dockerfile
+.dockerignore
+.git

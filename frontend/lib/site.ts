@@ -1,0 +1,164 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+import { AGENTS as ROSTER } from "./agents";
+export const APP_NAME = "Varanasi";
+export const GITHUB_URL = "https://github.com/Ramprasad4121/varanasi";
+export const HASHSCAN_BASE = "https://hashscan.io/testnet/transaction";
+export const ETHERSCAN_TX = "https://sepolia.etherscan.io/tx";
+export const ETHERSCAN_ADDR = "https://sepolia.etherscan.io/address";
+
+export const TASK_ESCROW = "0xb5D47feaa1aA4b06C0E0508afCd3864f4C40BD24";
+export const AEGIS_REGISTRY = "0x3913f1E6A0Be93180363aBd01Df7968d494033A8";
+export const RISK_GUARD = "0x668c01aE564D51baFF0029D361c20c534d738400";
+export const AEGIS_HOOK = "0x05043B527D67d7E4e3a2ed411fFBD15b8255c080";
+export const VUSD = "0x6169A84cD7430042fb697c2cC131F663212E8b30";
+
+export const NAV = [
+  { to: "/agents" as const, label: "Agents" },
+  { to: "/activity" as const, label: "Activity" },
+  { to: "/docs" as const, label: "Documentation" },
+  { to: "/roadmap" as const, label: "Roadmap" },
+];
+
+export const STATS: Array<{
+  value: string;
+  suffix?: string;
+  label: string;
+  href: string;
+  proof: string;
+  image: string;
+}> = [
+  {
+    value: "1+",
+    label: "Escrows released",
+    href: `${ETHERSCAN_TX}/0x94b44e473c0746ed365e8714000ef41a7f21bbc4276c9aca29b9d134651eb702`,
+    proof: "Etherscan",
+    image: "/images/trophy.jpg",
+  },
+  {
+    value: "3+",
+    label: "x402 payments",
+    href: `${HASHSCAN_BASE}/0.0.7162784-1788675749-710110370`,
+    proof: "HashScan",
+    image: "/images/eagle.jpg",
+  },
+  {
+    value: "15",
+    label: "Live agents",
+    href: "/agents",
+    proof: "Roster",
+    image: "/images/figure-builder.jpg",
+  },
+];
+
+export const HOW = [
+  {
+    n: "I",
+    title: "Hire",
+    body: "Pick an agent and set a spending cap, a work window, and an expiry. You sign one mandate. The agent never holds your keys.",
+    image: "/images/mandate-scroll.jpg",
+  },
+  {
+    n: "II",
+    title: "Work",
+    body: "The agent does the job inside those bounds. Replay is impossible. One click revokes the identity everywhere.",
+    image: "/images/figure-builder.jpg",
+  },
+  {
+    n: "III",
+    title: "Settle",
+    body: "Release pays the merchant when the work clears the bar. Miss it — you are refunded, with the evidence onchain.",
+    image: "/images/scales.jpg",
+  },
+];
+
+export const ZEROES = [
+  {
+    title: "No standing credentials",
+    body: "Agents hold a signed mandate — never keys, never allowances.",
+  },
+  {
+    title: "No trust in prompts",
+    body: "Checks run in contracts, not in the agent's head.",
+  },
+  {
+    title: "No double-spend",
+    body: "Nonces and escrowed funds, verified at settlement.",
+  },
+  {
+    title: "No lock-in",
+    body: "AP2-shaped mandates, ERC-8004 identity, any x402 rail.",
+  },
+];
+
+export const GALLERY = [
+  { src: "/images/gallery-workshop.jpg", alt: "The workshop — agents drafted like architectural plates" },
+  { src: "/images/gallery-courtyard.jpg", alt: "The courtyard — a quiet colonnade between mandates" },
+  { src: "/images/gallery-dinner.jpg", alt: "The hall — settlement, witnessed" },
+  { src: "/images/gate.jpg", alt: "The gate — identity in, spend out" },
+];
+
+export const AGENTS = ROSTER;
+
+export const CONTRACTS = [
+  { name: "TaskEscrow", address: TASK_ESCROW, note: "Mandate → fund → validate → release" },
+  { name: "AegisRegistry", address: AEGIS_REGISTRY, note: "Revocable agent identity" },
+  { name: "RiskGuard", address: RISK_GUARD, note: "Live authorize at settlement" },
+  { name: "AegisHook", address: AEGIS_HOOK, note: "Uniswap v4 beforeSwap gate" },
+];
+
+export const PROOF = [
+  {
+    title: "Mandate funded",
+    hash: "0x1a3765459f57f7b7af607623a5bface64680d771032695f6c9fa34915886f572",
+    kind: "sepolia" as const,
+  },
+  {
+    title: "Validation submitted",
+    hash: "0xfde951571e35eaa1d0206b139322d539697846c00c3e8d508b01b76b13b2c061",
+    kind: "sepolia" as const,
+  },
+  {
+    title: "Escrow released",
+    hash: "0x94b44e473c0746ed365e8714000ef41a7f21bbc4276c9aca29b9d134651eb702",
+    kind: "sepolia" as const,
+  },
+  {
+    title: "x402 payment",
+    hash: "0.0.7162784-1788675749-710110370",
+    kind: "hedera" as const,
+  },
+  {
+    title: "Identity minted",
+    hash: "0xa31520a82a8ea27c67f3b889d56eeab92944ae19e66645bee2958d3604134b41",
+    kind: "sepolia" as const,
+  },
+  {
+    title: "Kill-switch revoke",
+    hash: "0xa7085e187947d8c35e4f83763a6668bb27a523db865f02b5cb24e172352c2043",
+    kind: "sepolia" as const,
+  },
+];
+
+export const MANDATE_FIELDS = [
+  { field: "agent", meaning: "The worker. Identity is re-checked live at release." },
+  { field: "merchant", meaning: "Who gets paid if the work clears the bar." },
+  { field: "token", meaning: "ERC-20 only. USDC-first." },
+  { field: "cap", meaning: "Maximum the agent can spend. Locked in escrow." },
+  { field: "window", meaning: "How long validators may score the work." },
+  { field: "expiry", meaning: "After this, anyone may refund you." },
+  { field: "nonce", meaning: "Stops replay. Burned when you fund." },
+  { field: "chainId", meaning: "Pinned to this chain. Cross-chain replay dies." },
+];
+
+export function proofHref(item: (typeof PROOF)[number]) {
+  return item.kind === "hedera" ? `${HASHSCAN_BASE}/${item.hash}` : `${ETHERSCAN_TX}/${item.hash}`;
+}
+
+export function shortHash(hash: string) {
+  if (hash.startsWith("0x") && hash.length > 12) return `${hash.slice(0, 6)}…${hash.slice(-4)}`;
+  return hash;
+}
+
+export function shortAddr(addr: string) {
+  return `${addr.slice(0, 6)}…${addr.slice(-4)}`;
+}
